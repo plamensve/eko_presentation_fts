@@ -1,0 +1,258 @@
+<title>Еко презентация</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one long page. Full-width hero band, then alternating light sections; a three-step sequence is the centerpiece. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #e4ece7;
+  --ink: #12302a;
+  --muted: #4b625b;
+  --accent: #1d7a5a;
+  --accent-ink: #ffffff;
+  --water: #2c6f8e;
+  --line: #c7d6ce;
+  --hero-bg: #0f3d33;
+  --hero-ink: #eef6f1;
+  --hero-accent: #8fd3b0;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1b18; --surface: #162823; --ink: #e6f0eb; --muted: #9db3aa;
+    --accent: #5fc79e; --accent-ink: #08201a; --water: #7fbad6; --line: #26403a;
+    --hero-bg: #0a2a23; --hero-ink: #eef6f1; --hero-accent: #8fd3b0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1b18; --surface: #162823; --ink: #e6f0eb; --muted: #9db3aa;
+  --accent: #5fc79e; --accent-ink: #08201a; --water: #7fbad6; --line: #26403a;
+  --hero-bg: #0a2a23; --hero-ink: #eef6f1; --hero-accent: #8fd3b0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+
+/* Hero */
+.hero { background: var(--hero-bg); color: var(--hero-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem); padding-bottom: 5rem; position: relative; overflow: hidden; }
+.hero .eyebrow { color: var(--hero-accent); }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 4.5rem; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.nav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 0.95rem; opacity: 0.85; }
+.nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 700; max-width: 14em; margin-top: 1rem; letter-spacing: -0.02em; }
+.hero h1 em { font-style: normal; color: var(--hero-accent); }
+.hero p.lead { margin-top: 1.5rem; max-width: 36em; font-size: 1.2rem; opacity: 0.9; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.2rem; }
+.btn { display: inline-block; padding: 0.85rem 1.5rem; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem; border: 2px solid transparent; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--hero-accent); color: #08201a; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { border-color: rgba(238,246,241,0.45); color: var(--hero-ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--hero-ink); }
+.hero-art { position: absolute; right: -60px; bottom: -40px; width: min(52vw, 460px); opacity: 0.16; pointer-events: none; }
+
+/* Sections */
+section { padding-block: 5rem; }
+.sec-head { display: grid; gap: 0.9rem; max-width: 40rem; margin-bottom: 3rem; }
+.sec-head h2 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); letter-spacing: -0.015em; }
+.sec-head p { color: var(--muted); }
+
+/* Problem: rows */
+.rows { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 3rem; padding-block: 1.8rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.row h3 { font-size: 1.5rem; }
+.row p { color: var(--muted); max-width: 38em; }
+
+/* Steps */
+.steps-sec { background: var(--surface); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 0.8rem; align-content: start; }
+.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 700; font-size: 4.2rem; line-height: 1; color: var(--accent); }
+.steps h3 { font-size: 1.6rem; }
+.steps p { color: var(--muted); }
+
+/* Benefits */
+.benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 4rem; list-style: none; padding: 0; margin: 0; }
+.benefits li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; }
+.benefits svg { width: 28px; height: 28px; margin-top: 2px; color: var(--water); }
+.benefits h3 { font-size: 1.25rem; margin-bottom: 0.3rem; }
+.benefits p { color: var(--muted); }
+
+/* Contact */
+.contact { background: var(--hero-bg); color: var(--hero-ink); }
+.contact h2 { font-size: clamp(1.9rem, 5vw, 3rem); max-width: 16em; letter-spacing: -0.015em; }
+.contact p { margin-top: 1rem; opacity: 0.88; max-width: 34em; }
+.mail { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 2rem; }
+.mail code { font-family: var(--font-body); font-size: 1.05rem; padding: 0.8rem 1.2rem; border: 1px solid rgba(238,246,241,0.35); border-radius: 12px; overflow-wrap: anywhere; }
+footer { background: var(--hero-bg); color: var(--hero-ink); padding-block: 1.6rem; border-top: 1px solid rgba(238,246,241,0.18); font-size: 0.9rem; opacity: 0.95; }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  section { padding-block: 3.5rem; }
+  .nav { margin-bottom: 3rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .benefits { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#8fd3b0">
+    <path d="M100 190 V80"/>
+    <path d="M100 120 C60 120 35 95 32 55 C72 55 98 80 100 120 Z"/>
+    <path d="M100 95 C140 95 165 70 168 30 C128 30 102 55 100 95 Z"/>
+    <path d="M100 150 C75 150 58 138 52 115"/>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <nav class="nav" aria-label="Навигация">
+      <a class="brand" href="#top" id="top">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29V14"/><path d="M16 19C9 19 5 15 4.5 8 11.5 8 15.8 12 16 19Z"/><path d="M16 15C22 15 26 11 26.5 4.5 20.5 4.5 16.2 8.5 16 15Z"/></svg>
+        Еко презентация
+      </a>
+      <ul>
+        <li><a href="#problem">Проблемът</a></li>
+        <li><a href="#resheniye">Решението</a></li>
+        <li><a href="#polzi">Ползите</a></li>
+        <li><a href="#kontakti">Контакти</a></li>
+      </ul>
+    </nav>
+    <p class="eyebrow">Уеб презентация</p>
+    <h1>Чиста планета се прави с <em>ежедневни избори</em></h1>
+    <p class="lead">Накратко за това какво замърсява средата около нас, какво можем да променим веднага и какво печелим всички от това.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#problem">Започни презентацията</a>
+      <a class="btn btn-ghost" href="#kontakti">Свържи се с нас</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Проблемът</p>
+        <h2>Три области, в които се губи най-много</h2>
+        <p>Малките загуби в дома, офиса и производството се натрупват. Затова започваме от най-видимите.</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <h3>Отпадъци</h3>
+          <p>Опаковки за еднократна употреба, неразделно събрани материали и храна, която се изхвърля, преди да бъде използвана.</p>
+        </div>
+        <div class="row">
+          <h3>Енергия</h3>
+          <p>Уреди в режим на готовност, лошо изолирани помещения и осветление, което работи в празни стаи.</p>
+        </div>
+        <div class="row">
+          <h3>Вода</h3>
+          <p>Течащи кранове, ненужно измиване и пускане на питейна вода там, където върши работа и по-неподходяща.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resheniye" class="steps-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Решението</p>
+        <h2>Три стъпки, в този ред</h2>
+        <p>Редът има значение: най-добрият отпадък е този, който изобщо не е създаден.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Намали</h3>
+          <p>Купувай само нужното, избирай продукти с по-малко опаковка и спри ненужната консумация още при източника.</p>
+        </li>
+        <li>
+          <h3>Използвай повторно</h3>
+          <p>Поправяй, дарявай и преизползвай. Един буркан, торба или уред може да служи с години.</p>
+        </li>
+        <li>
+          <h3>Рециклирай</h3>
+          <p>Разделяй хартия, пластмаса и стъкло, за да се върнат като суровина вместо да отидат на депо.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="polzi">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Ползите</p>
+        <h2>Какво печелим всички</h2>
+      </div>
+      <ul class="benefits">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>
+          <div><h3>По-чиста среда</h3><p>По-малко замърсяване във въздуха, водата и почвата около дома и работното място.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h3>По-ниски разходи</h3><p>Намалената консумация на енергия, вода и материали се вижда директно в сметките.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 20v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+          <div><h3>Пример за другите</h3><p>Навиците се предават. Когато екипът или семейството действа заедно, промяната е по-устойчива.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><h3>Лесно начало</h3><p>Не е нужна инвестиция. Достатъчни са няколко различни решения през деня.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kontakti" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Контакти</p>
+      <h2 style="margin-top:0.9rem">Искате ли да направим следващата стъпка заедно?</h2>
+      <p>Пишете ни и ще отговорим с повече информация и конкретни предложения.</p>
+      <div class="mail">
+        <code id="mail-text">contact@primer.bg</code>
+        <button class="btn btn-primary" id="copy-btn" type="button">Копирай адреса</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Еко презентация</span>
+    <span>Уеб версия</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-btn');
+  var txt = document.getElementById('mail-text');
+  if (!btn || !txt) return;
+  btn.addEventListener('click', function () {
+    function done() { btn.textContent = 'Копирано'; setTimeout(function () { btn.textContent = 'Копирай адреса'; }, 1800); }
+    function fallback() {
+      try {
+        var r = document.createRange(); r.selectNodeContents(txt);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e) {}
+    }
+    try {
+      navigator.clipboard.writeText(txt.textContent).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
