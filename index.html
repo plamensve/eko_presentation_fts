@@ -37,6 +37,22 @@ footer{background:#e5ebef}
 @media(max-width:800px){#intro .hero-art{min-height:350px}.slide::before{width:42vw;height:42vw;opacity:.4}}
 @media(max-width:540px){#intro .hero-art{min-height:265px}}
 @media print{.slide::before,.energy-canvas{display:none!important}#intro{background:white!important}#intro h1,#intro .eyebrow,#intro .lead{color:#203b38!important}}
+
+/* Section-specific editorial illustrations and progress indicator */
+.bar{position:sticky;box-shadow:0 3px 14px #102b380a}
+.bar::after{content:"";position:absolute;bottom:0;left:0;right:0;height:6px;background:#dce4e5;z-index:0;pointer-events:none}
+.progress{position:relative;z-index:1;height:6px;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#f6cf37 0%,#c9d945 38%,#68bd43 72%,#008b70 100%);box-shadow:0 1px 9px #80b83b55;transition:width .35s ease}
+.slide:not(#intro)::before{inset:20px 2.5% auto auto;transform:none;width:min(30vw,410px);height:clamp(115px,20vw,270px);background-size:contain;background-position:top right;opacity:.13;mask-image:linear-gradient(120deg,transparent 0%,#000 27%,#000 85%,transparent 100%)}
+#pricing::before{background-image:url("assets/vector-pricing.svg")}
+#prices::before{background-image:url("assets/vector-prices.svg")}
+#process::before{background-image:url("assets/vector-process.svg")}
+#automation::before{background-image:url("assets/vector-automation.svg")}
+#clients::before{background-image:url("assets/vector-clients.svg")}
+#intro::before{display:block;inset:auto 0 0 auto;width:min(36vw,540px);height:min(18vw,220px);background:url("assets/vector-intro.svg") no-repeat right bottom / contain;opacity:.38}
+@media(min-width:1051px){.slide:not(#intro) h2,.slide:not(#intro) .lead{max-width:min(65%,68ch)}}
+@media(max-width:1050px){.slide:not(#intro)::before{opacity:.07;width:26vw;height:20vw}}
+@media(max-width:800px){.slide:not(#intro)::before{inset:8px 0 auto auto;width:120px;height:95px;opacity:.07}#intro::before{display:none}}
+@media print{.slide::before{display:none!important}}
 </style></head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="#intro"><img class="brand-logo" src="assets/gta-logo.svg" alt="GTA Petroleum" width="500" height="129"></a><nav class="nav" aria-label="Раздели"><a href="#intro">Начало</a><a href="#pricing">Ценообразуване</a><a href="#prices">Цени</a><a href="#process">SeaTable</a><a href="#automation">Автоматизация</a><a href="#clients">Клиенти</a><a href="documentation.html">Документация ↗</a></nav></div><div class="progress" id="progress"></div></header>
 <main>
