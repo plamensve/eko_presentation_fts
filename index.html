@@ -13,23 +13,29 @@ footer{padding:34px 0 85px;background:#f4f8f3;color:var(--muted);font-size:.85re
 @media(max-width:1200px){.bar .wrap{gap:12px}.nav{gap:12px;font-size:.78rem}}@media(max-width:900px){.bar .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:12px}.nav{max-width:100%;overflow-x:auto;gap:16px}}
 /* Editorial energy / technology background */
 :root{--paper:#eef0f3;--line:#d3dce0}
-body{background:#eef0f3}
+body{background:var(--paper)}
 .bar{background:#f8fafbf2}
-.slide,.slide:nth-child(even){isolation:isolate;background:linear-gradient(125deg,#f8fafb 0%,#edf1f4 57%,#dce5e9 100%)}
-.slide:nth-child(even){background:linear-gradient(125deg,#e5eaef,#f7f8fa 62%,#dce5e9)}
-.slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("assets/energy-vectors.svg");background-size:cover;background-position:center;opacity:.72}
+.slide,.slide:nth-child(even){isolation:isolate;background:linear-gradient(125deg,#fafbfc,#e8edf1)}
+.slide:nth-child(even){background:linear-gradient(125deg,#edf1f4,#f9fafb 70%,#e0e8ec)}
+.slide::before{content:"";position:absolute;inset:auto 0 0 auto;width:min(36vw,500px);height:min(34vw,420px);pointer-events:none;background:url("assets/energy-vectors.svg") no-repeat right bottom / contain;opacity:.65;z-index:-1}
+.slide:nth-child(even)::before{inset:0 0 auto auto;transform:scaleY(-1)}
 .slide .wrap{z-index:2}
-#intro{background:radial-gradient(ellipse at 82% 45%,#24676c 0%,transparent 55%),linear-gradient(125deg,#102b38,#154751 65%,#0b303b)}
-#intro::before{opacity:.4}
+#intro{background:linear-gradient(115deg,#102b38 0%,#153d47 57%,#20565e 100%)}
+#intro::before{display:none}
 #intro h1,#intro .eyebrow{color:#f4fafb}
 #intro .lead{color:#d5e5e9}
 #intro .cta{background:#f3c779;color:#17333d;box-shadow:0 8px 30px #0003}
 #intro .cta:hover{background:#ffda99}
-#intro .hero-art:before,#intro .hero-art:after{border-color:#b3dfdb44}
-.energy-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.82}
+#intro .hero-art{isolation:isolate;min-height:460px}
+#intro .hero-art:before{width:88%;border:0;border-radius:28%;background:radial-gradient(ellipse,#7bbebd22,transparent 72%);z-index:-1}
+#intro .hero-art:after{display:none}
+#intro .fuelcard{position:relative;z-index:2;transform:rotate(-8deg) translate(-12%,-23%);box-shadow:0 28px 65px #061c2960}
+#intro .fuelcard.alt{position:absolute;z-index:3;transform:rotate(7deg) translate(20%,35%)}
+.energy-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.8}
 .card{box-shadow:0 12px 36px #152f4210;border-color:#d6e0e5}
 footer{background:#e5ebef}
-@media(max-width:800px){.energy-canvas{opacity:.48}.slide::before{opacity:.45}}
+@media(max-width:800px){#intro .hero-art{min-height:350px}.slide::before{width:42vw;height:42vw;opacity:.4}}
+@media(max-width:540px){#intro .hero-art{min-height:265px}}
 @media print{.slide::before,.energy-canvas{display:none!important}#intro{background:white!important}#intro h1,#intro .eyebrow,#intro .lead{color:#203b38!important}}
 </style></head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="#intro"><img class="brand-logo" src="assets/gta-logo.svg" alt="GTA Petroleum" width="500" height="129"></a><nav class="nav" aria-label="Раздели"><a href="#intro">Начало</a><a href="#pricing">Ценообразуване</a><a href="#prices">Цени</a><a href="#process">SeaTable</a><a href="#automation">Автоматизация</a><a href="#clients">Клиенти</a><a href="documentation.html">Документация ↗</a></nav></div><div class="progress" id="progress"></div></header>
